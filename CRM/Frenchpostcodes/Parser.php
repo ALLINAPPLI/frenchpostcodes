@@ -86,7 +86,7 @@ class CRM_Frenchpostcodes_Parser {
       $lattitudeLongitude = CRM_Frenchpostcodes_Utils::getLatLonAfterSubmitForm($valueRequestApiBan);
       $client = new Client([
         // Base URI is used with relative requests
-        'base_uri' => 'https://api-adresse.data.gouv.fr',
+        'base_uri' => 'https://data.geopf.fr/geocodage',
         // You can set any number of default request options.
         'timeout'  => 2.0,
       ]);
@@ -117,7 +117,7 @@ class CRM_Frenchpostcodes_Parser {
           }
           else {
             // too many attempts
-            Civi::log()->debug('Guzzle 500 -> too many attempts -- failed at GET https://api-adresse.data.gouv.fr/reverse/');
+            Civi::log()->debug('Guzzle 500 -> too many attempts -- failed at GET https://https://data.geopf.fr/geocodage/reverse/');
             throw $se;
           }
         }
