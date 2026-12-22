@@ -78,6 +78,11 @@ function init_postcodeBlock_fr(blockId, address_table_id) {
     var country = 1076;
     cj('#address_' + blockId + '_country_id').val(country);
 
+    // Pas de champ de recherche d'adresse dans ce bloc : ne rien faire
+    if (!cj('#zipcode_lookup').length) {
+        return;
+    }
+
     /*---Barre de recherche ---*/
     cj('#zipcode_lookup').select2({
         minimumInputLength: 2,
@@ -90,7 +95,7 @@ function init_postcodeBlock_fr(blockId, address_table_id) {
             quietMillis: 250,
             cache: true,
             url: function (term) {
-                let baseUrl = "https://api-adresse.data.gouv.fr/search/"
+                let baseUrl = "https://data.geopf.fr/geocodage/search/"
                 let queryUrl = baseUrl +"?q=" + term + "&autocomplete=1";
                 return queryUrl; 
             },
